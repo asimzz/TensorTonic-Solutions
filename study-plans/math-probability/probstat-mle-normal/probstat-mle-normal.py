@@ -6,7 +6,7 @@ def mle_normal(data: list) -> dict:
     """
     data = np.array(data)
     mu_mle = np.mean(data)
-    sigma_mle = np.sqrt(1/len(data) * np.sum((data-mu_mle)**2))
+    sigma_mle = np.std(data, ddof=0)
     return {
         "mu_mle": mu_mle,
         "sigma_mle": sigma_mle
