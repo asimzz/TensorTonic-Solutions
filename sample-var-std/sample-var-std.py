@@ -12,4 +12,3 @@ def sample_var_std(x: list) -> dict:
         "variance": var,
         "standard_deviation": std
     }
-    pass
