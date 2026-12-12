@@ -8,7 +8,5 @@ def matrix_trace(A: list) -> float:
     rows, cols = A.shape
     trace = 0
     for r in range(rows):
-        for c in range(cols):
-            if r == c:
-               trace = trace + A[r][c] 
+               trace = trace + A[r][r] 
     return trace
