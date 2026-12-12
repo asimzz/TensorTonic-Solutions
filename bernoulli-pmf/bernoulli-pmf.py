@@ -8,7 +8,7 @@ def bernoulli_pmf_and_moments(x: list, p: float) -> dict:
     x = np.asarray(x, dtype=int)
 
     # Pre-allocate an array of zeros
-    pmf = np.zeros(x.shape, dtype=np.float64)
+    pmf = np.zeros(x.shape)
 
     pmf[x == 1] = p
     pmf[x == 0] = 1.0 - p
