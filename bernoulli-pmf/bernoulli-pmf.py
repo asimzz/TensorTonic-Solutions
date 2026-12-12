@@ -5,7 +5,7 @@ def bernoulli_pmf_and_moments(x: list, p: float) -> dict:
     Returns a dictionary with pmf, mean, and variance.
     """
 
-    x = np.asarray(x, dtype=np.float64)
+    x = np.asarray(x, dtype=int)
 
     # Pre-allocate an array of zeros
     pmf = np.zeros(x.shape, dtype=np.float64)
