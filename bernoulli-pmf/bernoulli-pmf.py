@@ -7,11 +7,10 @@ def bernoulli_pmf_and_moments(x: list, p: float) -> dict:
 
     arr = np.asarray(x, dtype=np.float64)
 
-    valid = (arr == 0) | (arr == 1)
-    pmf = np.where(valid, (p**arr) * ((1 - p) ** (1 - arr)), 0.0)
+    # Pre-allocate an array of zeros
+    pmf = np.zeros(arr.shape, dtype=np.float64)
 
-    # Theoretical mean and variance of Bernoulli(p)
-    mean = float(p)
-    variance = float(p * (1 - p))
+    pmf[arr == 1] = p
+    pmf[arr == 0] = 1.0 - p
 
-    return {"pmf": pmf, "mean": mean, "variance": variance}
+    return {"pmf": pmf, "mean": float(p), "variance": float(p * (1.0 - p))}
