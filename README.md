@@ -86,6 +86,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | Monte Carlo Policy Evaluation | Estimate policy state values from complete sampled returns without requiring an environment transition model. | https://www.tensortonic.com/problems/rl-monte-carlo-policy-evaluation |
 | Sample Variance & Standard Deviation | Compute sample variance and standard deviation with Bessel's correction from a numeric collection. | https://www.tensortonic.com/problems/sample-var-std |
 | Implement Sigmoid in NumPy | Implement a vectorized sigmoid activation in NumPy for scalars, lists, vectors, and matrices, including large positive and negative inputs. | https://www.tensortonic.com/problems/sigmoid-numpy |
+| Gated Residual Write | Write a sublayer output back into four Qwen4-Max residual branches with per-branch scales between zero and two computed from normalized branches. | https://www.tensortonic.com/research/qwen4-max/q4m-gated-residual-write |
 
 View my verified ML profile: [TensorTonic profile](https://www.tensortonic.com/profile/amohamed)
 <!-- tensortonic:end -->
