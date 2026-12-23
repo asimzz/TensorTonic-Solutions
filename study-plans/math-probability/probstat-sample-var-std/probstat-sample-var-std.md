@@ -1,40 +1,36 @@
-## <span style="font-size: 20px;">Sample Variance and Standard Deviation</span>
+# Sample Variance & Standard Deviation
 
-Understanding the distinction between population and sample statistics is fundamental to statistical inference.
+Two samples can have the same average while their values differ greatly in spread. **Variance** measures squared distances from the center. **Standard deviation** brings that spread back into the units of the observations.
 
----
+## Why the center matters
 
-## Definitions and Formulas
+If the observations form the entire population, the population mean $\mu$ is known. The variance of those $N$ values is
 
-**Population variance** uses all $N$ data points and divides by $N$:
+$$
+\sigma^2=\frac{1}{N}\sum_{i=1}^N(x_i-\mu)^2.
+$$
 
-$$\sigma^2 = \frac{1}{N}\sum_{i=1}^{N}(x_i - \mu)^2$$
+With a sample of $n$ observations, the sample mean $\bar{x}$ estimates the unknown center. It minimizes the sum of squared deviations for that particular sample. Measuring distances from this fitted center tends to underestimate the population spread.
 
-**Sample variance** corrects for bias using Bessel's correction, dividing by $n-1$:
+## Why one degree of freedom is lost
 
-$$s^2 = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar{x})^2$$
+For $3,5,10$, the mean is $6$. The deviations are $-3,-1,4$. Once you know the first two, the last one has to be $4$ because the deviations sum to zero. This constraint leaves $n-1$ degrees of freedom.
 
-**Sample standard deviation** is the square root of the sample variance:
+For independent observations drawn from the same distribution with finite variance, **Bessel's correction** makes the sample variance unbiased. Across repeated samples its expected value is the population variance.
 
-$$s = \sqrt{s^2}$$
+$$
+s^2=\frac{1}{n-1}\sum_{i=1}^n (x_i-\bar{x})^2
+$$
 
----
+The squared deviations here add to $9+1+16=26$, so $s^2=26/2=13$. Treating those three values as the entire population would instead give $26/3$.
 
-## Why Bessel's Correction?
+## Returning to the original units
 
-When estimating population variance from a sample, using $n$ as the divisor systematically underestimates the true variance. This happens because the sample mean $\bar{x}$ is closer to the sample points than the true population mean $\mu$.
+The sample standard deviation is $s=\sqrt{s^2}$, about $3.61$ here. If the measurements were in seconds, variance would be in seconds squared and standard deviation in seconds. Equal observations give zero spread. A single observation leaves no degree of freedom for estimating sample variance.
 
-Dividing by $n-1$ instead of $n$ produces an **unbiased estimator** - meaning the expected value of the sample variance equals the population variance:
+## Common mistakes to avoid
 
-$$E[s^2] = \sigma^2$$
-
-The quantity $n-1$ is called the **degrees of freedom**: once we compute the sample mean from $n$ observations, only $n-1$ of the deviations from the mean are independent.
-
----
-
-## Key Properties
-
-- Sample variance is always non-negative: $s^2 \geq 0$
-- For a constant dataset (all values equal), $s^2 = 0$
-- Standard deviation has the same units as the original data
-- Variance has squared units, making it less interpretable but mathematically convenient
+- **Averaging signed deviations.** Their sum vanishes even when the observations are widely separated.
+- **Squaring the observations directly.** Moving the whole sample away from zero would then change the apparent spread.
+- **Dividing by the sample size.** For two observations this gives only half the corrected sample variance.
+- **Rounding the mean early.** Even a small shift in the center can inflate the estimated variance of closely spaced values.
