@@ -10,7 +10,6 @@ def eigendecompose(A: list) -> dict:
     
     sorted_indices = np.argsort(np.abs(eigenvalues))[::-1]
     
-    
     return {
         "eigenvalues": eigenvalues[sorted_indices],
         "eigenvectors": eigenvectors[sorted_indices]
