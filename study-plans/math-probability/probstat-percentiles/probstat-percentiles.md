@@ -1,94 +1,38 @@
-## <span style="font-size: 20px;">Percentiles and Quantiles</span>
+# Percentiles / Quantiles
 
-Percentiles partition ordered data into 100 equal parts, providing a complete picture of the distribution beyond simple measures of center and spread. The $p$-th percentile is the value below which $p\%$ of observations fall.
+A **percentile** describes a position in ordered data. The median sits halfway through the observations, while the 90th percentile is closer to the largest values. With small samples, the chosen convention matters because the requested position can fall between observations.
 
----
+## Finding a position between two observations
 
-## Definitions
+Label the sorted observations $x_0,\ldots,x_{n-1}$, where $n$ is the sample size. The first and last positions are separated by $n-1$ intervals. Under **linear interpolation**, the position for percentile $p$ is
 
-**Percentile:** The $p$-th percentile $P_p$ satisfies: at least $p\%$ of data $\leq P_p$ and at least $(100-p)\%$ of data $\geq P_p$.
+$$
+h=\frac{p}{100}(n-1).
+$$
 
-**Quantile:** Quantiles are the general form. The $q$-th quantile (where $0 \leq q \leq 1$) equals the $(100q)$-th percentile. Common quantiles have special names:
+For $4,8,18,30$, the 40th percentile lies at $0.4\times3=1.2$. Position $1$ holds $8$, and position $2$ holds $18$. Moving one fifth of the way across that gap gives $8+0.2(18-8)=10$.
 
-| Name | Quantile | Percentile |
-|------|----------|------------|
-| Minimum | $Q_0$ | $P_0$ |
-| First Quartile | $Q_{0.25}$ | $P_{25}$ |
-| Median | $Q_{0.5}$ | $P_{50}$ |
-| Third Quartile | $Q_{0.75}$ | $P_{75}$ |
-| Maximum | $Q_1$ | $P_{100}$ |
+If $h$ falls strictly between positions $k$ and $k+1$, the fractional distance is $f=h-k$ and
 
----
+$$
+P_p=x_k+f(x_{k+1}-x_k).
+$$
 
-## Linear Interpolation Method
+An exact position already identifies the value. This matters at the 100th percentile, where there is no next observation. A single observation occupies both endpoints, so every percentile has the same value.
 
-When the percentile falls between two data points, linear interpolation provides a smooth estimate. For sorted data $x_{(1)} \leq x_{(2)} \leq \ldots \leq x_{(n)}$:
+## Percentiles, quantiles and ranks
 
-1. Compute the rank: $r = \frac{p}{100} \cdot (n - 1)$
-2. Find the integer part $k = \lfloor r \rfloor$ and fractional part $f = r - k$
-3. Interpolate: $P_p = x_{(k)} + f \cdot (x_{(k+1)} - x_{(k)})$
+A quantile uses a fraction instead of a percentage. The $0.4$ quantile and the 40th percentile describe the same position. A percentile rank asks the reverse question, how much of the sample falls below a particular value. In the example two of four observations fall below $10$, even though $10$ was the interpolated 40th percentile. Ties and small samples make the distinction particularly visible.
 
-This is the default method used by `np.percentile()` (the "linear" method). Other methods exist (lower, higher, nearest, midpoint) but linear interpolation is most common.
+## The spread of the middle half
 
----
+The first and third quartiles are $Q_1=P_{25}$ and $Q_3=P_{75}$. For the four values above, $Q_1=7$ and $Q_3=21$. Their difference, the **interquartile range**, is $14$.
 
-## Interquartile Range (IQR)
+A common box plot rule flags values below $Q_1-1.5\,\mathrm{IQR}$ or above $Q_3+1.5\,\mathrm{IQR}$. These are candidates for investigation. A long wait time, for instance, may be unusual and still genuine. When both quartiles coincide, the IQR is zero and cannot serve as a divisor for scaling.
 
-The IQR measures the spread of the middle 50% of data:
+## Common mistakes to avoid
 
-$$\text{IQR} = Q_3 - Q_1 = P_{75} - P_{25}$$
-
-The IQR is robust to outliers since it ignores the bottom 25% and top 25% of values.
-
-**The 1.5*IQR Rule for Outlier Detection:**
-
-A value $x$ is a suspected outlier if:
-
-$$x < Q_1 - 1.5 \cdot \text{IQR} \quad \text{or} \quad x > Q_3 + 1.5 \cdot \text{IQR}$$
-
-Values beyond $3 \cdot \text{IQR}$ from the quartiles are considered extreme outliers. This rule forms the basis of box plot whiskers.
-
----
-
-## Five-Number Summary and Box Plots
-
-The five-number summary consists of: minimum, $Q_1$, median, $Q_3$, maximum. Box plots visualize this:
-
-- The box spans $Q_1$ to $Q_3$ (the IQR)
-- A line inside marks the median
-- Whiskers extend to the most extreme non-outlier points
-- Individual points beyond whiskers represent outliers
-
-This provides a quick visual comparison of distributions across groups.
-
----
-
-## Percentile Rank vs Percentile Score
-
-These are inverse operations:
-- **Percentile score:** Given a percentile $p$, find the value $P_p$
-- **Percentile rank:** Given a value $x$, find what percentage of data falls below it
-
-$$\text{Percentile Rank}(x) = \frac{\text{count of values} < x}{n} \times 100$$
-
----
-
-## Applications in Machine Learning
-
-**Data Cleaning:** The IQR rule identifies outliers without assumptions about distribution shape, unlike z-score methods that assume normality.
-
-**Feature Engineering:** Percentile transforms (rank transforms) map any distribution to a uniform distribution. This is useful for features with heavy tails or non-linear relationships.
-
-**Model Evaluation:** Percentile-based thresholds help set decision boundaries. For example, flagging the top 5% of fraud scores requires the 95th percentile as threshold.
-
-**Robust Scaling:** Scaling by IQR ($\frac{x - \text{median}}{\text{IQR}}$) is more robust than standardization for data with outliers. This is implemented as `RobustScaler` in scikit-learn.
-
-**Quantile Regression:** While ordinary regression predicts the conditional mean, quantile regression predicts conditional percentiles. This is valuable when you need to estimate prediction intervals or understand how different parts of the distribution respond to features.
-
----
-
-## Common Pitfalls
-
-- **Different interpolation methods give different answers:** NumPy supports several methods (linear, lower, higher, nearest, midpoint). The choice matters most for small datasets. Always specify the method explicitly when reproducibility matters.
-- **Percentiles of discrete data:** For integer-valued data, interpolated percentiles may return non-integer values. Decide whether this is acceptable for your application or if you need a discrete quantile method.
-- **IQR of zero:** If more than 50% of observations share the same value, the IQR can be zero. This breaks IQR-based outlier detection and robust scaling. Check for this edge case before applying these methods.
+- **Counting observations instead of gaps.** The largest observation sits at position $n-1$, so using $n$ puts the 100th percentile beyond the sample.
+- **Rounding the position.** Picking the nearest observation discards the fraction of the gap that determines the interpolated value.
+- **Sorting the requests.** Returning percentiles in increasing order can pair each answer with the wrong level.
+- **Looking for a second endpoint at the maximum.** The last observation already gives the 100th percentile, even in a sample of one.

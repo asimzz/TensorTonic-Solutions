@@ -6,4 +6,3 @@ def percentiles(x: list, q: list) -> np.ndarray:
     """
     p = np.percentile(x, q)
     return p
-    
