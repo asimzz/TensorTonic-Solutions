@@ -6,10 +6,6 @@ def cholesky_decompose(A: list):
     """
     A = np.asarray(A, dtype=float)
     n = A.shape[0]
-
-    if not np.allclose(A, A.T):
-        raise ValueError("Matrix must be symmetric")
-
     L = np.zeros((n, n))
 
     for i in range(n):
