@@ -6,6 +6,4 @@ def matrix_transpose(A: list) -> np.ndarray:
     """
     A = np.asarray(A, dtype=np.float64)
     rows, cols = A.shape
-    B = np.zeros((cols, rows), dtype=np.float64)
-    B[:, :] = A[np.arange(rows), np.arange(cols)[:, None]]
-    return B
+    return A.ravel().reshape(cols, rows, order="F")
