@@ -1,5 +1,4 @@
 from math import erfc, sqrt
-from scipy.stats import norm
 
 def ab_test(control_visitors: int, control_conversions: int, treatment_visitors: int, treatment_conversions: int, alpha: float) -> list:
     """
