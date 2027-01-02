@@ -1,4 +1,4 @@
-from math import sqrt
+from math import erfc, sqrt
 from scipy.stats import norm
 
 def ab_test(control_visitors: int, control_conversions: int, treatment_visitors: int, treatment_conversions: int, alpha: float) -> list:
@@ -9,6 +9,6 @@ def ab_test(control_visitors: int, control_conversions: int, treatment_visitors:
     p_t = treatment_conversions / treatment_visitors
     p_hat = (control_conversions + treatment_conversions) / (control_visitors + treatment_visitors)
     SE = sqrt(p_hat * (1 - p_hat) * (1/control_visitors + 1/treatment_visitors))
-    z = (p_t - p_c)/SE
-    two_sided = 2 *(1 - norm.cdf(abs(z)))
-    return [p_c, p_t, z, two_sided, two_sided<alpha]
+    z = (p_t - p_c) / SE
+    two_sided = erfc(abs(z) / sqrt(2))
+    return [p_c, p_t, z, two_sided, two_sided < alpha]
