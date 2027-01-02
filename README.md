@@ -106,6 +106,7 @@ Verified machine learning implementations completed on [TensorTonic](https://www
 | [Sample Variance & Standard Deviation](https://www.tensortonic.com/problems/sample-var-std?utm_source=github&utm_medium=community&utm_campaign=solutions) | Compute sample variance and standard deviation with Bessel's correction from a numeric collection. |
 | [Implement Sigmoid in NumPy](https://www.tensortonic.com/problems/sigmoid-numpy?utm_source=github&utm_medium=community&utm_campaign=solutions) | Implement a vectorized sigmoid activation in NumPy for scalars, lists, vectors, and matrices, including large positive and negative inputs. |
 | [Gated Residual Write](https://www.tensortonic.com/research/qwen4-max/q4m-gated-residual-write?utm_source=github&utm_medium=community&utm_campaign=solutions) | Write a sublayer output back into four Qwen4-Max residual branches with per-branch scales between zero and two computed from normalized branches. |
+| [Reparameterization Trick](https://www.tensortonic.com/research/vae/vae-reparameterization?utm_source=github&utm_medium=community&utm_campaign=solutions) | Implement the VAE reparameterization trick by sampling latent vectors from the predicted mean and log variance. |
 
 View my verified ML profile: [TensorTonic profile](https://www.tensortonic.com/profile/amohamed?utm_source=github&utm_medium=community&utm_campaign=solutions)
 <!-- tensortonic:end -->
