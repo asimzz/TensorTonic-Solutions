@@ -1,6 +1,6 @@
 def bayes_theorem(p_a: float, p_b_given_a: float, p_b_given_not_a: float) -> float:
     """
-    Returns the posterior probability rounded to four decimals.
+    Returns the posterior probability. Rounding to four decimals is optional.
     """
     def round_float(f: float):
         return round(float(f), 4)
